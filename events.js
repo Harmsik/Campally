@@ -86,6 +86,8 @@ function render() {
     const on = mine.has(e.id);
     const isMine = me && e.organizer_id === me;
     const goingText = going === 0 ? "Be the first to go" : going === 1 ? "1 student is going" : going + " students are going";
+    // only show flyers that came from Campally's own storage
+    const flyerOk = e.flyer_url && e.flyer_url.indexOf(SUPABASE_URL + "/storage/") === 0;
     return `<div class="ev-card" style="--ev-c:${cat.c}; --ev-bg:${cat.bg};">
       <div class="ev-top">
         <div class="ev-date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-NG", { month: "short" })}</span></div>
@@ -98,6 +100,7 @@ function render() {
           </div>
         </div>
       </div>
+      ${flyerOk ? `<img class="ev-flyer" src="${esc(e.flyer_url)}" alt="Flyer for ${esc(e.title)}" loading="lazy">` : ""}
       ${e.description ? `<div class="ev-desc">${esc(e.description)}</div>` : ""}
       <div class="ev-by">Posted by ${esc(p.full_name || "a student")}${p.hall ? " · " + esc(p.hall) : ""}</div>
       <div class="ev-foot">
@@ -158,6 +161,39 @@ function cancelEvent(id) {
   else run();
 }
 
+// ---------- Flyer picture ----------
+// Shrink the flyer so it uploads fast on mobile data
+function shrinkImage(file) {
+  return new Promise(function (resolve) {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = function () {
+      const scale = Math.min(1, 1200 / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(function (blob) {
+        URL.revokeObjectURL(url);
+        resolve(blob ? new File([blob], "flyer.jpg", { type: "image/jpeg" }) : null);
+      }, "image/jpeg", 0.8);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+
+// Upload the flyer into the student's own folder and return its public link
+async function uploadFlyer(file) {
+  const small = await shrinkImage(file);
+  if (!small) return { error: "That picture could not be read. Try another one." };
+  const path = me + "/event-" + Date.now() + ".jpg";
+  const up = await supabase.storage.from("listing-images").upload(path, small, { contentType: "image/jpeg" });
+  if (up.error) return { error: up.error.message };
+  const pub = supabase.storage.from("listing-images").getPublicUrl(path);
+  return { url: pub.data.publicUrl };
+}
+
 // ---------- Post an event ----------
 function openPost() {
   if (!me) {
@@ -187,6 +223,15 @@ async function savePost() {
   if (venue.length < 2) { toast("Please say where it will hold.", "error"); return; }
 
   const done = window.UI ? UI.busy($("ev-save"), "Posting...") : function () {};
+
+  let flyerUrl = null;
+  const flyerFile = $("ev-flyer").files && $("ev-flyer").files[0];
+  if (flyerFile) {
+    const up = await uploadFlyer(flyerFile);
+    if (up.error) { done(); toast(up.error, "error"); return; }
+    flyerUrl = up.url;
+  }
+
   const { error } = await supabase.from("events").insert({
     organizer_id: me,
     campus_id: myCampusId,
@@ -194,13 +239,14 @@ async function savePost() {
     category: category,
     event_date: when.toISOString(),
     venue: venue,
-    description: desc || null
+    description: desc || null,
+    flyer_url: flyerUrl
   });
   done();
 
   if (error) { toast(window.UI ? UI.friendly(error) : error.message, "error"); return; }
 
-  $("ev-title").value = ""; $("ev-venue").value = ""; $("ev-when").value = ""; $("ev-desc").value = "";
+  $("ev-title").value = ""; $("ev-venue").value = ""; $("ev-when").value = ""; $("ev-desc").value = ""; $("ev-flyer").value = "";
   closePost();
   toast("Your event is live!", "success");
   await loadEvents();
@@ -213,7 +259,7 @@ async function loadEvents() {
 
   const { data, error } = await supabase
     .from("events")
-        .select("*, profiles!events_organizer_id_fkey(full_name, hall)")
+    .select("*, profiles!events_organizer_id_fkey(full_name, hall)")
     .eq("status", "active")
     .gte("event_date", since)
     .order("event_date", { ascending: true });
