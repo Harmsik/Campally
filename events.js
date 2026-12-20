@@ -213,7 +213,7 @@ async function loadEvents() {
 
   const { data, error } = await supabase
     .from("events")
-    .select("*, profiles(full_name, hall)")
+        .select("*, profiles!events_organizer_id_fkey(full_name, hall)")
     .eq("status", "active")
     .gte("event_date", since)
     .order("event_date", { ascending: true });
