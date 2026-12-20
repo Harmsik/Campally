@@ -24,6 +24,7 @@
     .ev-title { font-size:16px; font-weight:800; margin:5px 0 3px; color:#2B2B2B; line-height:1.3; }
     .ev-meta { font-size:12.5px; color:#555; line-height:1.55; }
     .ev-meta i { width:16px; color:#999; }
+    .ev-flyer { width:100%; max-height:300px; object-fit:cover; border-radius:12px; margin-top:10px; display:block; background:#F0EDE6; }
     .ev-desc { font-size:13px; color:#555; line-height:1.45; margin:9px 0 0; white-space:pre-line; }
     .ev-by { font-size:12px; color:#888; margin-top:8px; }
     .ev-foot { display:flex; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed #E5E0D8; }
@@ -76,6 +77,8 @@
       <input id="ev-venue" type="text" maxlength="150" placeholder="e.g. Student Union Building">
       <label for="ev-desc">Details (optional)</label>
       <textarea id="ev-desc" rows="3" maxlength="1000" placeholder="Dress code, entry fee, who is performing..."></textarea>
+      <label for="ev-flyer">Flyer picture (optional)</label>
+      <input id="ev-flyer" type="file" accept="image/*">
       <button id="ev-save" class="ev-save">Post event</button>
       <button id="ev-close" class="ev-close">Cancel</button>
     </div>
@@ -84,7 +87,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
   <script src="supabase-init.js"></script>
   <script src="nav.js"></script>
-  <script src="events.js"></script>
+  <script src="events.js?v=2"></script>
   <script>loadNav("home");</script>
 </body>
 </html>
