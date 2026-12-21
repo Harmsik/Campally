@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found | Campally</title>
+  <meta name="description" content="Lost something on campus? Found something? Post it here so it gets back to its owner.">
+  <link rel="stylesheet" href="style.css?v=20261015_02">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .lf-wrap { padding: 0 20px 110px 20px; }
+    .lf-sub { color:#666; font-size:13px; margin:12px 0 10px; line-height:1.5; }
+    .lf-search { width:100%; padding:12px 14px; border:1px solid #E5E0D8; border-radius:12px; font-size:14px; background:#fff; box-sizing:border-box; margin-top:10px; }
+    .lf-post-btn { width:100%; margin-top:10px; background:#E8553D; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:14px; cursor:pointer; }
+    .lf-campus { font-size:12px; color:#777; margin:10px 0 0; }
+    .lf-campus a { color:#E8553D; font-weight:600; cursor:pointer; }
+    .lf-tabs { display:flex; gap:8px; margin-top:12px; }
+    .lf-tab { flex:1; padding:10px 6px; border-radius:12px; border:1px solid #E5E0D8; background:#fff; font-weight:800; font-size:13px; color:#555; cursor:pointer; }
+    .lf-tab.active { background:#1E1B4B; color:#fff; border-color:#1E1B4B; }
+    .lf-list { display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+    .lf-card { background:#fff; border-radius:16px; border:1px solid #EFEAE0; border-left:5px solid var(--lf-c); box-shadow:0 2px 8px rgba(0,0,0,.04); padding:12px; }
+    .lf-top { display:flex; gap:10px; align-items:center; }
+    .lf-badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 10px; border-radius:10px; color:#fff; background:var(--lf-c); letter-spacing:.3px; }
+    .lf-cat { font-size:12px; color:#777; }
+    .lf-title { font-size:16px; font-weight:800; margin:8px 0 3px; color:#2B2B2B; line-height:1.3; }
+    .lf-meta { font-size:12.5px; color:#555; line-height:1.55; }
+    .lf-meta i { width:16px; color:#999; }
+    .lf-photo { width:100%; max-height:280px; object-fit:cover; border-radius:12px; margin-top:10px; display:block; background:#F0EDE6; }
+    .lf-desc { font-size:13px; color:#555; line-height:1.45; margin:9px 0 0; white-space:pre-line; }
+    .lf-by { font-size:12px; color:#888; margin-top:8px; }
+    .lf-foot { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed #E5E0D8; }
+    .lf-contact { flex:1; background:#25D366; color:#fff; border:0; border-radius:10px; padding:10px; font-weight:800; font-size:13px; cursor:pointer; }
+    .lf-done { flex:1; background:#fff; color:#059669; border:2px solid #059669; border-radius:10px; padding:9px; font-weight:800; font-size:13px; cursor:pointer; }
+    .lf-empty { text-align:center; color:#888; padding:40px 10px; font-size:14px; line-height:1.6; }
+    .lf-modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:999; }
+    .lf-sheet { background:#fff; width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 20px 28px; box-sizing:border-box; }
+    .lf-sheet h3 { margin:0 0 4px; font-size:17px; }
+    .lf-sheet p { margin:0 0 6px; font-size:12px; color:#777; }
+    .lf-sheet label { display:block; font-size:12px; font-weight:700; margin:10px 0 4px; color:#444; }
+    .lf-sheet input, .lf-sheet textarea, .lf-sheet select { width:100%; padding:11px 12px; border:1px solid #E5E0D8; border-radius:10px; font-size:14px; box-sizing:border-box; font-family:inherit; background:#fff; }
+    .lf-safe { background:#FFFBEB; border:1px solid #FCD34D; color:#78350F; font-size:12px; line-height:1.5; border-radius:10px; padding:9px 11px; margin-top:12px; }
+    .lf-save { width:100%; margin-top:14px; background:#E8553D; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; }
+    .lf-close { width:100%; margin-top:8px; background:none; border:0; color:#777; font-size:13px; padding:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1 class="logo-small">Lost &amp; Found</h1>
+  </header>
+  <script src="page-shell.js" data-skeleton="list"></script>
+
+  <div class="lf-wrap">
+    <p class="lf-sub">Lost your ID card, phone or keys? Found something that is not yours? Post it here so it gets back to its owner.</p>
+    <button id="lf-post-btn" class="lf-post-btn"><i class="fa-solid fa-plus"></i> Post lost or found item</button>
+    <input id="lf-search" class="lf-search" type="search" placeholder="Search (e.g. ID card, keys, phone)">
+    <div class="lf-tabs">
+      <button class="lf-tab active" data-tab="all">All</button>
+      <button class="lf-tab" data-tab="lost">Lost</button>
+      <button class="lf-tab" data-tab="found">Found</button>
+    </div>
+    <div id="lf-campus" class="lf-campus"></div>
+    <div id="lf-list" class="lf-list"></div>
+  </div>
+
+  <div id="lf-modal" class="lf-modal">
+    <div class="lf-sheet">
+      <h3>Post an item</h3>
+      <p>Students on your campus will see it.</p>
+      <label for="lf-kind">What happened?</label>
+      <select id="lf-kind">
+        <option value="lost">I lost something</option>
+        <option value="found">I found something</option>
+      </select>
+      <label for="lf-title">What is the item?</label>
+      <input id="lf-title" type="text" maxlength="100" placeholder="e.g. Black Infinix phone, or Student ID card">
+      <label for="lf-cat">Type</label>
+      <select id="lf-cat"></select>
+      <label for="lf-where">Where? (place you lost it or found it)</label>
+      <input id="lf-where" type="text" maxlength="150" placeholder="e.g. Library, or Silver Hostel gate">
+      <label for="lf-date">Date</label>
+      <input id="lf-date" type="date">
+      <label for="lf-desc">Details (optional)</label>
+      <textarea id="lf-desc" rows="3" maxlength="600" placeholder="Colour, brand, marks on it..."></textarea>
+      <label for="lf-photo">Photo (optional)</label>
+      <input id="lf-photo" type="file" accept="image/*">
+      <div class="lf-safe"><b>Stay safe:</b> do not show a full ID or matric number in the photo, and do not post your phone number here. If you found something, ask the owner to describe it before you hand it over.</div>
+      <button id="lf-save" class="lf-save">Post</button>
+      <button id="lf-close" class="lf-close">Cancel</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="nav.js"></script>
+  <script src="lost-found.js?v=1"></script>
+  <script>loadNav("home");</script>
+</body>
+</html>
