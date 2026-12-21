@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friday Flash Market | Campally</title>
+  <meta name="description" content="Every Friday, verified campus vendors drop short deals. Grab them before the timer runs out.">
+  <link rel="stylesheet" href="style.css?v=20261015_02">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .fm-wrap { padding: 0 20px 110px 20px; }
+    .fm-hero { margin-top:12px; padding:14px 16px; border-radius:16px; color:#fff; background:linear-gradient(135deg,#F59E0B 0%,#E8553D 100%); box-shadow:0 8px 20px rgba(232,85,61,.25); }
+    .fm-hero b { display:block; font-size:16px; }
+    .fm-hero span { display:block; font-size:12.5px; margin-top:3px; opacity:.95; line-height:1.45; }
+    .fm-post-btn { width:100%; margin-top:12px; background:#1E1B4B; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:14px; cursor:pointer; }
+    .fm-note { margin-top:12px; font-size:12.5px; color:#777; line-height:1.5; }
+    .fm-note a { color:#E8553D; font-weight:700; }
+    .fm-campus { font-size:12px; color:#777; margin:10px 0 0; }
+    .fm-campus a { color:#E8553D; font-weight:600; cursor:pointer; }
+    .fm-section { font-size:14px; font-weight:800; color:#1E1B4B; margin:18px 0 0; }
+    .fm-list { display:grid; grid-template-columns:1fr; gap:12px; margin-top:10px; }
+    .fm-card { background:#fff; border-radius:16px; border:1px solid #EFEAE0; border-left:5px solid var(--fm-c, #E8553D); box-shadow:0 2px 8px rgba(0,0,0,.04); padding:12px; }
+    .fm-top { display:flex; align-items:center; gap:8px; }
+    .fm-live { background:#DC2626; color:#fff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:10px; }
+    .fm-soon { background:#E0E7FF; color:#3730A3; font-size:11px; font-weight:800; padding:3px 10px; border-radius:10px; }
+    .fm-timer { margin-left:auto; font-size:12px; font-weight:800; color:#B45309; }
+    .fm-title { font-size:16px; font-weight:800; margin:8px 0 2px; color:#2B2B2B; line-height:1.3; }
+    .fm-prices { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+    .fm-deal { font-size:19px; font-weight:800; color:#DC2626; }
+    .fm-was { font-size:13px; color:#999; text-decoration:line-through; }
+    .fm-off { background:#DCFCE7; color:#166534; font-size:11px; font-weight:800; padding:2px 8px; border-radius:8px; }
+    .fm-photo { width:100%; max-height:260px; object-fit:cover; border-radius:12px; margin-top:10px; display:block; background:#F0EDE6; }
+    .fm-desc { font-size:13px; color:#555; line-height:1.45; margin:9px 0 0; white-space:pre-line; }
+    .fm-by { font-size:12px; color:#888; margin-top:8px; }
+    .fm-by i { color:#D4A017; }
+    .fm-foot { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed #E5E0D8; }
+    .fm-order { flex:1; background:#25D366; color:#fff; border:0; border-radius:10px; padding:10px; font-weight:800; font-size:13px; cursor:pointer; }
+    .fm-cancel { flex:1; background:#fff; color:#B91C1C; border:2px solid #FCA5A5; border-radius:10px; padding:9px; font-weight:800; font-size:13px; cursor:pointer; }
+    .fm-empty { text-align:center; color:#888; padding:34px 10px; font-size:14px; line-height:1.6; }
+    .fm-modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:999; }
+    .fm-sheet { background:#fff; width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 20px 28px; box-sizing:border-box; }
+    .fm-sheet h3 { margin:0 0 4px; font-size:17px; }
+    .fm-sheet p { margin:0 0 6px; font-size:12px; color:#777; }
+    .fm-sheet label { display:block; font-size:12px; font-weight:700; margin:10px 0 4px; color:#444; }
+    .fm-sheet input, .fm-sheet textarea, .fm-sheet select { width:100%; padding:11px 12px; border:1px solid #E5E0D8; border-radius:10px; font-size:14px; box-sizing:border-box; font-family:inherit; background:#fff; }
+    .fm-row { display:flex; gap:10px; }
+    .fm-row > div { flex:1; }
+    .fm-save { width:100%; margin-top:14px; background:#E8553D; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; }
+    .fm-close { width:100%; margin-top:8px; background:none; border:0; color:#777; font-size:13px; padding:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1 class="logo-small">Friday Flash Market</h1>
+  </header>
+  <script src="page-shell.js" data-skeleton="list"></script>
+
+  <div class="fm-wrap">
+    <div class="fm-hero">
+      <b><i class="fa-solid fa-bolt"></i> Every Friday, short deals</b>
+      <span>Verified campus vendors drop deals that last 1 to 3 hours. When the timer ends, the price goes back up.</span>
+    </div>
+    <div id="fm-vendor-area"></div>
+    <div id="fm-campus" class="fm-campus"></div>
+
+    <div id="fm-live-title" class="fm-section" style="display:none;">🔴 Live now</div>
+    <div id="fm-live" class="fm-list"></div>
+    <div id="fm-soon-title" class="fm-section" style="display:none;">⏰ Starting soon</div>
+    <div id="fm-soon" class="fm-list"></div>
+    <div id="fm-empty" class="fm-empty" style="display:none;"></div>
+  </div>
+
+  <div id="fm-modal" class="fm-modal">
+    <div class="fm-sheet">
+      <h3>Post a flash deal</h3>
+      <p>Deals can only run on Fridays and last up to 3 hours.</p>
+      <label for="fm-title">What is the deal?</label>
+      <input id="fm-title" type="text" maxlength="100" placeholder="e.g. Jollof rice and chicken combo">
+      <div class="fm-row">
+        <div>
+          <label for="fm-price">Deal price (₦)</label>
+          <input id="fm-price" type="number" inputmode="numeric" min="0" placeholder="e.g. 1500">
+        </div>
+        <div>
+          <label for="fm-was">Normal price (₦, optional)</label>
+          <input id="fm-was" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500">
+        </div>
+      </div>
+      <label for="fm-date">Friday</label>
+      <input id="fm-date" type="date">
+      <div class="fm-row">
+        <div>
+          <label for="fm-time">Starts at</label>
+          <input id="fm-time" type="time" value="16:00">
+        </div>
+        <div>
+          <label for="fm-hours">Lasts</label>
+          <select id="fm-hours">
+            <option value="1">1 hour</option>
+            <option value="2" selected>2 hours</option>
+            <option value="3">3 hours</option>
+          </select>
+        </div>
+      </div>
+      <label for="fm-desc">Details (optional)</label>
+      <textarea id="fm-desc" rows="3" maxlength="300" placeholder="What is included, where to collect, delivery..."></textarea>
+      <label for="fm-photo">Photo (optional, but deals with photos get more orders)</label>
+      <input id="fm-photo" type="file" accept="image/*">
+      <button id="fm-save" class="fm-save">Post deal</button>
+      <button id="fm-close" class="fm-close">Cancel</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="nav.js"></script>
+  <script src="flash-market.js?v=1"></script>
+  <script>loadNav("home");</script>
+</body>
+</html>
