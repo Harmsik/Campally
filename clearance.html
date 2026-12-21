@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graduate Clearance | Campally</title>
+  <meta name="description" content="Final-year students are leaving. Grab mattresses, fans, kettles, books and more before they go.">
+  <link rel="stylesheet" href="style.css?v=20261015_02">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .cl-wrap { padding: 0 20px 110px 20px; }
+    .cl-sub { color:#666; font-size:13px; margin:12px 0 10px; line-height:1.5; }
+    .cl-search { width:100%; padding:12px 14px; border:1px solid #E5E0D8; border-radius:12px; font-size:14px; background:#fff; box-sizing:border-box; margin-top:10px; }
+    .cl-post-btn { width:100%; margin-top:10px; background:#E8553D; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:14px; cursor:pointer; }
+    .cl-campus { font-size:12px; color:#777; margin:10px 0 0; }
+    .cl-campus a { color:#E8553D; font-weight:600; cursor:pointer; }
+    .cl-list { display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+    .cl-card { background:#fff; border-radius:16px; border:1px solid #EFEAE0; border-left:5px solid var(--cl-c, #2563EB); box-shadow:0 2px 8px rgba(0,0,0,.04); padding:12px; }
+    .cl-top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .cl-tag { display:inline-block; background:var(--cl-bg, #EFF6FF); color:var(--cl-c, #2563EB); font-size:11px; font-weight:800; padding:3px 10px; border-radius:10px; }
+    .cl-cond { font-size:11.5px; color:#777; font-weight:700; }
+    .cl-leave { margin-left:auto; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:10px; background:#FEF3C7; color:#92400E; }
+    .cl-leave.urgent { background:#FEE2E2; color:#B91C1C; }
+    .cl-title { font-size:16px; font-weight:800; margin:8px 0 2px; color:#2B2B2B; line-height:1.3; }
+    .cl-price { font-size:17px; font-weight:800; color:#1E1B4B; }
+    .cl-meta { font-size:12.5px; color:#555; line-height:1.55; margin-top:4px; }
+    .cl-meta i { width:16px; color:#999; }
+    .cl-photo { width:100%; max-height:280px; object-fit:cover; border-radius:12px; margin-top:10px; display:block; background:#F0EDE6; }
+    .cl-desc { font-size:13px; color:#555; line-height:1.45; margin:9px 0 0; white-space:pre-line; }
+    .cl-by { font-size:12px; color:#888; margin-top:8px; }
+    .cl-foot { display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed #E5E0D8; }
+    .cl-reserve { flex:1; background:#25D366; color:#fff; border:0; border-radius:10px; padding:10px; font-weight:800; font-size:13px; cursor:pointer; }
+    .cl-sold { flex:1; background:#fff; color:#059669; border:2px solid #059669; border-radius:10px; padding:9px; font-weight:800; font-size:13px; cursor:pointer; }
+    .cl-empty { text-align:center; color:#888; padding:40px 10px; font-size:14px; line-height:1.6; }
+    .cl-modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:999; }
+    .cl-sheet { background:#fff; width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 20px 28px; box-sizing:border-box; }
+    .cl-sheet h3 { margin:0 0 4px; font-size:17px; }
+    .cl-sheet p { margin:0 0 6px; font-size:12px; color:#777; }
+    .cl-sheet label { display:block; font-size:12px; font-weight:700; margin:10px 0 4px; color:#444; }
+    .cl-sheet input, .cl-sheet textarea, .cl-sheet select { width:100%; padding:11px 12px; border:1px solid #E5E0D8; border-radius:10px; font-size:14px; box-sizing:border-box; font-family:inherit; background:#fff; }
+    .cl-safe { background:#FFFBEB; border:1px solid #FCD34D; color:#78350F; font-size:12px; line-height:1.5; border-radius:10px; padding:9px 11px; margin-top:12px; }
+    .cl-save { width:100%; margin-top:14px; background:#E8553D; color:#fff; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; }
+    .cl-close { width:100%; margin-top:8px; background:none; border:0; color:#777; font-size:13px; padding:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1 class="logo-small">Graduate Clearance</h1>
+  </header>
+  <script src="page-shell.js" data-skeleton="list"></script>
+
+  <div class="cl-wrap">
+    <p class="cl-sub">Final-year students are leaving and selling everything. Mattresses, fans, kettles, books and more, at student-friendly prices.</p>
+    <button id="cl-post-btn" class="cl-post-btn"><i class="fa-solid fa-plus"></i> I'm leaving, sell my things</button>
+    <input id="cl-search" class="cl-search" type="search" placeholder="Search (e.g. mattress, fan, kettle)">
+    <div id="cl-campus" class="cl-campus"></div>
+  </div>
+
+  <div id="cl-chips" class="category-chips-bar"></div>
+
+  <div class="cl-wrap">
+    <div id="cl-list" class="cl-list"></div>
+  </div>
+
+  <div id="cl-modal" class="cl-modal">
+    <div class="cl-sheet">
+      <h3>Sell before you leave</h3>
+      <p>Students on your campus will see this and can reserve it.</p>
+      <label for="cl-title">What are you selling?</label>
+      <input id="cl-title" type="text" maxlength="100" placeholder="e.g. Foam mattress (3.5 feet)">
+      <label for="cl-cat">Type</label>
+      <select id="cl-cat"></select>
+      <label for="cl-cond">Condition</label>
+      <select id="cl-cond">
+        <option value="like_new">Like new</option>
+        <option value="good" selected>Good</option>
+        <option value="fair">Fair</option>
+      </select>
+      <label for="cl-price">Price in ₦ (leave empty for free or make an offer)</label>
+      <input id="cl-price" type="number" inputmode="numeric" min="0" placeholder="e.g. 8000">
+      <label for="cl-where">Where can they collect it?</label>
+      <input id="cl-where" type="text" maxlength="150" placeholder="e.g. Silver Hostel, Room 12">
+      <label for="cl-until">Last day you can sell it (the day you leave)</label>
+      <input id="cl-until" type="date">
+      <label for="cl-desc">Details (optional)</label>
+      <textarea id="cl-desc" rows="3" maxlength="600" placeholder="Size, brand, any faults..."></textarea>
+      <label for="cl-photo">Photo (optional, but items with photos sell faster)</label>
+      <input id="cl-photo" type="file" accept="image/*">
+      <div class="cl-safe"><b>Stay safe:</b> meet buyers in a public spot on campus, and only hand the item over when you have been paid.</div>
+      <button id="cl-save" class="cl-save">Post item</button>
+      <button id="cl-close" class="cl-close">Cancel</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="nav.js"></script>
+  <script src="clearance.js?v=1"></script>
+  <script>loadNav("home");</script>
+</body>
+</html>
