@@ -4,7 +4,7 @@
   var ITEMS = [
     { label: "Campus Events",       sub: "Parties, concerts, sports, meetups", icon: "fa-champagne-glasses",         color: "#DB2777", bg: "#FDF2F8", href: "events.html" },
     { label: "Lost & Found",        sub: "ID cards, phones, keys, bags",       icon: "fa-magnifying-glass-location", color: "#059669", bg: "#ECFDF5", href: "lost-found.html" },
-    { label: "Graduate Clearance",  sub: "Final-year students sell before leaving", icon: "fa-graduation-cap",      color: "#2563EB", bg: "#EFF6FF", soon: true },
+    { label: "Graduate Clearance",  sub: "Final-year students sell before leaving", icon: "fa-graduation-cap",      color: "#2563EB", bg: "#EFF6FF", href: "clearance.html" },
     { label: "Friday Flash Market", sub: "Weekly 2-hour vendor deals",         icon: "fa-bolt",                      color: "#D97706", bg: "#FFFBEB", soon: true },
     { label: "Campus Communities",  sub: "Dance, reading, gaming and more",    icon: "fa-users",                     color: "#7C3AED", bg: "#F5F3FF", soon: true },
     { label: "Seller of the Week",  sub: "Top-rated student sellers",          icon: "fa-trophy",                    color: "#E8553D", bg: "#FDF1EE", soon: true },
