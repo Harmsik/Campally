@@ -1,5 +1,6 @@
 // Campally: Home clean-up
-// One swipeable row of categories, and the other filters tucked behind a "Filters" button.
+// One swipeable row of categories, the other filters tucked behind a "Filters" button,
+// and tidier product cards.
 (function () {
   var css =
     /* categories: one single row you swipe sideways, all categories visible */
@@ -17,7 +18,14 @@
     ".hc-label{font-size:11px; font-weight:800; color:#999; text-transform:uppercase; letter-spacing:.4px; margin:0 0 6px 0;}" +
     ".hc-label.gap{margin-top:10px;}" +
     "#hc-panel .budget-pills-bar{padding:0 0 4px 0;}" +
-    "#hc-panel .filter-bar{padding:0;}";
+    "#hc-panel .filter-bar{padding:0;}" +
+    /* product cards: tidy text, no empty gap at the bottom */
+    "#category-rows .category-row{align-items:flex-start !important;}" +
+    "#category-rows .listing-title{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; font-size:13.5px;}" +
+    "#category-rows .listing-price{font-size:15px; margin-top:2px;}" +
+    "#category-rows .card-badges{display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-top:6px;}" +
+    "#category-rows .card-badges .badge-pill{max-width:100%; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; padding:3px 8px;}" +
+    "#category-rows .listing-info{padding-bottom:12px;}";
 
   var style = document.createElement("style");
   style.id = "hc-style";
