@@ -9,11 +9,11 @@
   // photo = the photo file you upload to your repo (square picture)
   // c1/c2 = colours shown if the photo is not uploaded yet
   var TILES = [
-    { cat: "academic",    name: "Textbooks", photo: "cat-textbooks.jpg", c1: "#4338CA", c2: "#818CF8", icon: "fa-solid fa-book" },
-    { cat: "electronics", name: "Gadgets",   photo: "cat-gadgets.jpg",   c1: "#0F766E", c2: "#2DD4BF", icon: "fa-solid fa-laptop" },
-    { cat: "hostel",      name: "Hostel",    photo: "cat-hostel.jpg",    c1: "#6D28D9", c2: "#A78BFA", icon: "fa-solid fa-bed" },
-    { cat: "fashion",     name: "Fashion",   photo: "cat-fashion.jpg",   c1: "#BE185D", c2: "#F472B6", icon: "fa-solid fa-shirt" },
-    { cat: "food",        name: "Food",      photo: "cat-food.jpg",      c1: "#C2410C", c2: "#FB923C", icon: "fa-solid fa-burger" }
+    { cat: "academic",    name: "Textbooks", photo: "/new%20home/cat-textbooks.jpg", c1: "#4338CA", c2: "#818CF8", icon: "fa-solid fa-book" },
+    { cat: "electronics", name: "Gadgets",   photo: "/new%20home/cat-gadgets.jpg",   c1: "#0F766E", c2: "#2DD4BF", icon: "fa-solid fa-laptop" },
+    { cat: "hostel",      name: "Hostel",    photo: "/new%20home/cat-hostel.jpg",    c1: "#6D28D9", c2: "#A78BFA", icon: "fa-solid fa-bed" },
+    { cat: "fashion",     name: "Fashion",   photo: "/new%20home/cat-fashion.jpg",   c1: "#BE185D", c2: "#F472B6", icon: "fa-solid fa-shirt" },
+    { cat: "food",        name: "Food",      photo: "/new%20home/cat-food.jpg",      c1: "#C2410C", c2: "#FB923C", icon: "fa-solid fa-burger" }
   ];
 
   var css =
